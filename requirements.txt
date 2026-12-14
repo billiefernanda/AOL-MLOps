@@ -3,5 +3,6 @@ wandb
 pillow
 split-folders
 dvc
+prefect
 pytest
 flake8
