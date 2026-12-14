@@ -30,8 +30,6 @@ def _image_bytes(size=(224, 224), color=(40, 140, 40)) -> bytes:
     return buffer.getvalue()
 
 
-# ---------- Data ----------
-
 def test_unit_validate_valid_dataset(tmp_path: Path):
     _create_image(tmp_path / "daun_sehat" / "img_1.jpg", color=(0, 150, 0))
     _create_image(tmp_path / "daun_sakit" / "img_2.jpg", color=(150, 90, 0))
@@ -67,9 +65,6 @@ def test_quality_gate_rejects_corrupted_file(tmp_path: Path):
 
     assert exc_info.value.code == 1
 
-
-# ---------- Model ----------
-
 def test_quality_gate_metrics_threshold():
     assert METRICS_PATH.exists(), "metrics.json tidak ada"
 
@@ -90,9 +85,6 @@ def test_model_artifact_loads_with_expected_classes():
     model = YOLO(str(MODEL_PATH))
     assert model.task == "classify"
     assert set(model.names.values()) == EXPECTED_CLASSES
-
-
-# ---------- API ----------
 
 @pytest.fixture(scope="module")
 def api_client():
