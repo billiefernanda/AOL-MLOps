@@ -1,4 +1,4 @@
 [core]
     remote = myremote
 ['remote "myremote"']
-    url = ../../dvc_remote_sawit
+    url = gdrive://1LEyyHNXhnzb0w34NkpUFQeFeDQflDErs
