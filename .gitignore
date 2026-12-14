@@ -3,3 +3,7 @@ __pycache__/
 venv/
 .venv/
 deployment/backend/best.pt
+models/backup/
+yolov8n-cls.pt
+runs/
+wandb/
